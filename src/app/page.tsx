@@ -1,12 +1,15 @@
 import AboutSection from "@/components/AboutSection";
+import DesignSection from "@/components/DesignSection";
 import Hero from "@/components/Hero";
 import NakshikaSection from "@/components/NakshikaSection";
 import Navbar from "@/components/Navbar";
 import OrgMarquee from "@/components/OrgMarquee";
+import StageSection from "@/components/StageSection";
 import VenturesSection from "@/components/VenturesSection";
+import WritingSection from "@/components/WritingSection";
 
 // Add each section id here once built
-const LIVE_SECTIONS: readonly string[] = ["#about", "#nakshika"];
+const LIVE_SECTIONS: readonly string[] = ["#about", "#nakshika", "#stage", "#writing", "#design"];
 
 export default function Home() {
   return (
@@ -18,6 +21,9 @@ export default function Home() {
         <AboutSection />
         <NakshikaSection />
         <VenturesSection />
+        <StageSection />
+        <WritingSection />
+        <DesignSection />
       </main>
     </div>
   );
