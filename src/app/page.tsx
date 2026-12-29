@@ -1,5 +1,8 @@
 import AboutSection from "@/components/AboutSection";
+import AchievementsSection from "@/components/AchievementsSection";
+import ContactSection from "@/components/ContactSection";
 import DesignSection from "@/components/DesignSection";
+import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import NakshikaSection from "@/components/NakshikaSection";
 import Navbar from "@/components/Navbar";
@@ -7,9 +10,12 @@ import OrgMarquee from "@/components/OrgMarquee";
 import StageSection from "@/components/StageSection";
 import VenturesSection from "@/components/VenturesSection";
 import WritingSection from "@/components/WritingSection";
+import { portfolioData } from "@/data/portfolioData";
 
-// Add each section id here once built
-const LIVE_SECTIONS: readonly string[] = ["#about", "#nakshika", "#stage", "#writing", "#design"];
+const LIVE_SECTIONS: readonly string[] = [
+  ...portfolioData.nav.map((item) => item.href),
+  portfolioData.cta.contact.href,
+];
 
 export default function Home() {
   return (
@@ -24,7 +30,10 @@ export default function Home() {
         <StageSection />
         <WritingSection />
         <DesignSection />
+        <AchievementsSection />
+        <ContactSection />
       </main>
+      <Footer />
     </div>
   );
 }
