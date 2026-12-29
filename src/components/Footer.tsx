@@ -9,14 +9,14 @@ export default function Footer() {
   const { person, nav, contact } = portfolioData;
 
   return (
-    <footer className="border-t border-champagne/12 bg-surface/40 px-5 py-12 sm:px-8">
-      <div className="mx-auto max-w-6xl">
+    <footer className="border-t border-champagne/12 bg-surface/40">
+      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex items-center gap-4">
-            <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-xl border border-teal/50 font-display font-bold text-teal">{person.monogram}</span>
-            <div>
-              <p className="font-display font-bold text-ink">{person.name}</p>
-              <p className="text-xs text-muted">{person.eyebrow.join(" · ")}</p>
+          <div className="flex min-w-0 items-center gap-4">
+            <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full border border-champagne/40 font-display italic text-champagne">{person.monogram}</span>
+            <div className="min-w-0">
+              <p className="font-display text-xl text-ink">{person.name}</p>
+              <p className="text-xs leading-relaxed text-muted">{person.eyebrow.join(" · ")}</p>
             </div>
           </div>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-5">

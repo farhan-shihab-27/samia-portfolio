@@ -15,42 +15,46 @@ export default function WritingSection() {
   const inFilter = (f: Filter) => publications.filter((p) => f === "All" || p.category === f);
 
   return (
-    <section id="writing" aria-labelledby="writing-title" className="scroll-mt-24 px-5 py-20 sm:px-8 lg:py-28">
-      <div className="mx-auto max-w-6xl">
-        <header className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h2 id="writing-title" className="font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">{heading}</h2>
-            <p className="mt-3 text-muted">{publications.length} publications · {categories.length} outlets</p>
-          </div>
-          <a href={portfolioPdf.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-full border border-teal/50 px-6 text-sm text-teal hover:bg-teal/10">
-            {portfolioPdf.label}
-          </a>
-        </header>
+    <section id="writing" aria-labelledby="writing-title" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
+      <header className="mb-12">
+        <p className="eyebrow">Publications</p>
+        <h2 id="writing-title" className="section-title mt-4">{heading}</h2>
+        <p className="mt-3 text-muted">{publications.length} publications · {categories.length} outlets</p>
+      </header>
 
-        <div role="group" aria-label="Filter publications" className="mb-6 flex flex-wrap gap-2">
-          {filters.map((f) => (
-            <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} className={`min-h-11 rounded-full border px-5 text-sm ${filter === f ? "border-teal bg-teal/10 text-ink" : "border-champagne/12 text-muted hover:text-ink"}`}>
-              {f} <span className="text-champagne">{inFilter(f).length}</span>
-            </button>
-          ))}
-        </div>
+      <a href={portfolioPdf.href} target="_blank" rel="noopener noreferrer" className="group mb-10 flex flex-col gap-4 rounded-2xl border border-champagne/25 bg-surface p-6 transition-colors hover:border-mint/45 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <span className="font-display text-2xl text-ink sm:text-3xl">{portfolioPdf.label}</span>
+        <span className="inline-flex min-h-11 items-center justify-center rounded-full bg-mint px-6 text-sm font-bold text-midnight group-hover:bg-teal">
+          Open PDF
+        </span>
+      </a>
 
-        <ul className="grid border-t border-champagne/12 md:grid-cols-2 md:gap-x-10">
-          {inFilter(filter).map((post) => (
-            <li key={post.title} className="min-w-0 border-b border-champagne/12 py-6">
-              <p className="text-xs uppercase tracking-widest text-champagne">{post.category}</p>
-              <h3 className="mt-2 break-words font-display text-lg font-bold text-ink">{post.title}</h3>
-              {post.excerpt && <p className="mt-2 text-muted">{post.excerpt}</p>}
-              {post.body && <p className="mt-2 whitespace-pre-line text-muted">{post.body}</p>}
+      <div role="group" aria-label="Filter publications" className="mb-6 flex flex-wrap gap-2">
+        {filters.map((f) => (
+          <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} className={`min-h-11 rounded-full border px-5 text-sm ${filter === f ? "border-teal bg-teal/10 text-ink" : "border-champagne/12 text-muted hover:text-ink"}`}>
+            {f} <span className="text-champagne">{inFilter(f).length}</span>
+          </button>
+        ))}
+      </div>
+
+      <ol className="border-t border-champagne/12">
+        {inFilter(filter).map((post, index) => (
+          <li key={post.title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 border-b border-champagne/12 py-6 sm:grid-cols-[4rem_minmax(0,1fr)_9rem]">
+            <span aria-hidden="true" className="font-display text-lg italic text-champagne">{String(index + 1).padStart(2, "0")}</span>
+            <div className="min-w-0">
+              <h3 className="break-words font-display text-xl leading-snug text-ink">{post.title}</h3>
+              {post.excerpt && <p className="mt-2 max-w-prose text-muted">{post.excerpt}</p>}
+              {post.body && <p className="mt-2 max-w-prose whitespace-pre-line text-muted">{post.body}</p>}
               {post.url && (
-                <a href={post.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center text-teal hover:text-mint">
+                <a href={post.url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center text-sm text-mint underline underline-offset-4">
                   Read post
                 </a>
               )}
-            </li>
-          ))}
-        </ul>
-      </div>
+            </div>
+            <p className="col-start-2 mt-2 text-xs uppercase tracking-widest text-muted sm:col-start-3 sm:mt-1 sm:text-right">{post.category}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

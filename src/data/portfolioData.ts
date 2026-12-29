@@ -194,10 +194,10 @@ export const portfolioData: PortfolioData = {
       art("FB_IMG_1794052452087.jpg", "Design work 2"),
       art("FB_IMG_1794052458836.jpg", "Design work 3"),
       art("FB_IMG_1794052467795.jpg", "Design work 4"),
-      art("FB_IMG_1794052480388.jpg", "Design work 5"),
+      art("FB_IMG_1794052480388.jpg", "Best Executive announcement", "Management 37th"),
       art("FB_IMG_1794052508914.jpg", "Design work 6"),
-      art("FB_IMG_1794055219725.jpg", "Design work 7"),
-      art("FB_IMG_1794055221958.jpg", "Design work 8"),
+      art("FB_IMG_1794055219725.jpg", "Over The Wall speaker poster", "Marico Over The Wall"),
+      art("FB_IMG_1794055221958.jpg", "Over The Wall speaker poster", "Marico Over The Wall"),
       art("Logo_20261107_182007_0000.png", "Logo design", "George & Festivals"), // verify: George logo?
       art("Pahela Boishakh_20261107_182218_0000.png", "Pohela Boishakh design", "George & Festivals"),
       art("Poster Presentation _20261004_221510_0000.jpg", "Poster presentation"),
