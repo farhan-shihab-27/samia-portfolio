@@ -1,0 +1,15 @@
+import type { MetadataRoute } from "next";
+
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000")
+).replace(/\/$/, "");
+
+// Module scope keeps this route static; new Date() inside the function makes it dynamic.
+const lastModified = new Date();
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [{ url: siteUrl, lastModified, changeFrequency: "monthly", priority: 1 }];
+}
