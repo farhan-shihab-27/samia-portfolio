@@ -241,6 +241,6 @@ export const portfolioData: PortfolioData = {
     email: "samiashakila34@gmail.com",
     linkedinUrl: "https://www.linkedin.com/in/samia-shakila-8085a1440?utm_source=share_via&utm_content=profile&utm_medium=member_android",
     facebookUrl: "https://www.facebook.com/share/1WzRJ2Mjbc/",
-    web3formsAccessKey: "", // Placeholder: paste the Web3Forms access key here
+    web3formsAccessKey: "714e9eb4-3a44-449d-81ed-ed0ad5c59359", // Placeholder: paste the Web3Forms access key here
   },
 };
