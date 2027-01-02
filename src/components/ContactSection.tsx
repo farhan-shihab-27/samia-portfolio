@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState, type ComponentProps } from "react";
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, Copy, Mail } from "lucide-react";
+import { useState, type ComponentProps } from "react";
+import { ArrowRight, ArrowUpRight, ChevronDown, MapPin } from "lucide-react";
 import { portfolioData } from "@/data/portfolioData";
 
 const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || portfolioData.contact.web3formsAccessKey;
@@ -12,29 +12,36 @@ const label = "block text-[13px] font-semibold text-ink";
 const field =
   "mt-2 w-full rounded-lg border border-champagne/12 bg-champagne/[0.03] px-3.5 text-base text-ink outline-none transition-colors placeholder:text-muted focus:border-mint/70 focus-visible:ring-2 focus-visible:ring-mint/25 sm:text-[15px]";
 
+const ICONS = {
+  Email:
+    "M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z",
+  LinkedIn:
+    "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z",
+  Facebook:
+    "M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z",
+};
+
 export default function ContactSection() {
-  const { contact, cta, person, about } = portfolioData;
+  const { contact, cta, person } = portfolioData;
   const [status, setStatus] = useState<Status>("idle");
-  const [copy, setCopy] = useState<"idle" | "copied" | "failed">("idle");
 
   const split = contact.heading.indexOf("&");
   const lead = split > 0 ? contact.heading.slice(0, split).trim() : contact.heading;
   const rest = split > 0 ? contact.heading.slice(split) : "";
+  const location = "location" in contact && typeof contact.location === "string" ? contact.location : "";
 
-  useEffect(() => {
-    if (copy === "idle") return;
-    const timer = setTimeout(() => setCopy("idle"), 2000);
-    return () => clearTimeout(timer);
-  }, [copy]);
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(contact.email);
-      setCopy("copied");
-    } catch {
-      setCopy("failed");
-    }
-  };
+  const socials = (
+    [
+      ["LinkedIn", contact.linkedinUrl],
+      ["Facebook", contact.facebookUrl],
+    ] as const
+  ).flatMap(([name, url]) =>
+    url && /^https?:\/\//.test(url) ? [{ name, value: person.name, href: url, external: true }] : [],
+  );
+  const channels = [
+    { name: "Email" as const, value: contact.email, href: `mailto:${contact.email}`, external: false },
+    ...socials,
+  ];
 
   const handleSubmit: NonNullable<ComponentProps<"form">["onSubmit"]> = async (event) => {
     event.preventDefault();
@@ -89,34 +96,42 @@ export default function ContactSection() {
           </h2>
           <p className="mt-6 max-w-md leading-relaxed text-muted">{person.subheadline}</p>
 
-          <div className="mt-10 border-y border-champagne/12 py-7">
-            <a href={`mailto:${contact.email}`} className="inline-flex max-w-full items-center gap-2.5 text-mint">
-              <Mail aria-hidden="true" className="size-4 shrink-0 text-ink" />
-              <span className="min-w-0 break-all underline decoration-mint/60 underline-offset-[6px]">{contact.email}</span>
-            </a>
-            <div className="mt-5">
-              <button type="button" onClick={copyEmail} className="inline-flex h-11 items-center gap-2.5 rounded-full border border-champagne/30 px-4 text-sm font-semibold text-ink transition-colors hover:border-mint sm:h-9">
-                {copy === "copied" ? <Check aria-hidden="true" className="size-4 text-mint" /> : <Copy aria-hidden="true" className="size-4" />}
-                {copy === "copied" ? "Copied" : copy === "failed" ? "Copy failed" : "Copy Email"}
-              </button>
-            </div>
-            <span aria-live="polite" className="sr-only">
-              {copy === "copied" ? "Email copied" : copy === "failed" ? "Could not copy email" : ""}
-            </span>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+            {location && (
+              <p className="flex items-center gap-2">
+                <MapPin aria-hidden="true" className="size-4 shrink-0" />
+                {location}
+              </p>
+            )}
+            <p className="flex items-center gap-2.5">
+              <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-mint shadow-[0_0_10px_rgba(110,231,183,0.7)]" />
+              Available for Collaborations
+            </p>
           </div>
 
-          <p className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
-            <span aria-hidden="true" className="size-2 rounded-full bg-mint shadow-[0_0_0_4px_rgba(110,231,183,0.14),0_0_12px_rgba(110,231,183,0.7)]" />
-            {about.academic.university}
-            <span aria-hidden="true">•</span>
-            Available for Collaborations
-          </p>
-          {contact.linkedinUrl && (
-            <a href={contact.linkedinUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 max-w-full items-center gap-2.5 text-sm text-muted transition-colors hover:text-mint">
-              <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
-              <span className="min-w-0 break-all">{contact.linkedinUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</span>
-            </a>
-          )}
+          <ul className="mt-8 divide-y divide-champagne/12 overflow-hidden rounded-2xl border border-champagne/15 bg-surface/65 backdrop-blur-xl">
+            {channels.map((channel) => (
+              <li key={channel.name}>
+                <a
+                  href={channel.href}
+                  target={channel.external ? "_blank" : undefined}
+                  rel={channel.external ? "noopener noreferrer" : undefined}
+                  className="group flex min-h-[64px] items-center justify-between gap-4 px-4 py-4 transition-colors duration-200 hover:bg-champagne/[0.04] focus-visible:-outline-offset-2 sm:px-5"
+                >
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-champagne/20 bg-midnight/50 text-champagne transition-colors group-hover:border-champagne/60">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-4">
+                      <path d={ICONS[channel.name]} />
+                    </svg>
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">{channel.name}</span>
+                    <span className="mt-1 block text-sm text-ink [overflow-wrap:anywhere]">{channel.value}</span>
+                  </span>
+                  <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-muted transition group-hover:text-champagne motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="relative min-w-0 rounded-2xl border border-champagne/15 bg-surface/65 p-5 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.75)] backdrop-blur-xl sm:p-8 lg:col-span-7">
@@ -182,4 +197,4 @@ export default function ContactSection() {
       </div>
     </section>
   );
-  
+}

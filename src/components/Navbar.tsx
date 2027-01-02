@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
@@ -18,9 +19,17 @@ export default function Navbar({ liveSections }: { liveSections: readonly string
   return (
     <header className="sticky top-0 z-50 border-b border-champagne/12 bg-midnight/92 backdrop-blur-xl">
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
-        <a href="#top" className="flex min-w-0 items-center gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full border border-champagne/40 font-display text-base italic text-champagne">
-            {person.monogram}
+        <a href="#top" className="group flex min-w-0 items-center gap-3">
+          <span aria-hidden="true" className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-champagne/40 bg-surface transition-colors group-hover:border-mint">
+            <Image
+              src={person.portrait.src}
+              alt=""
+              aria-hidden="true"
+              fill
+              sizes="36px"
+              loading="eager"
+              className="h-full w-full scale-105 object-cover object-top transition-transform duration-300 ease-out group-hover:scale-110"
+            />
           </span>
           <span className="truncate font-display text-lg text-ink">{person.name}</span>
         </a>

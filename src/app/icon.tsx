@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { portfolioData } from "@/data/portfolioData";
 
+export const dynamic = "force-static";
 export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
 

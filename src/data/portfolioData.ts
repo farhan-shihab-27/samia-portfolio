@@ -236,10 +236,11 @@ export const portfolioData: PortfolioData = {
       "IMG_20261007_120928686~3.jpg", "IMG_20261007_120957880.jpg", "IMG_20261007_121531566~3.jpg",
     ]),
   },
-  contact: {
+   contact: {
     heading: "Let's Collaborate & Create Impact",
     email: "samiashakila34@gmail.com",
-    // linkedinUrl: "",
+    linkedinUrl: "https://www.linkedin.com/in/samia-shakila-8085a1440?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    facebookUrl: "https://www.facebook.com/share/1WzRJ2Mjbc/",
     web3formsAccessKey: "", // Placeholder: paste the Web3Forms access key here
   },
 };

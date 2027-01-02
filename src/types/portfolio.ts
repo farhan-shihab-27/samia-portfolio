@@ -54,6 +54,14 @@ export interface Artwork extends ImageAsset { category?: DesignCategory; caption
 export interface Certificate { title: string; issuer: string; image: ImageAsset }
 export interface Activation { title: string; date?: string }
 
+export interface Contact {
+  heading: string;
+  email: string;
+  linkedinUrl?: string;
+  facebookUrl?: string;
+  web3formsAccessKey: string;
+}
+
 export interface PortfolioData {
   person: Person;
   nav: LinkAsset[];
@@ -75,5 +83,5 @@ export interface PortfolioData {
     activations: Activation[];
     activationGallery: ImageAsset[];
   };
-  contact: { heading: string; email: string; linkedinUrl?: string; web3formsAccessKey: string };
+  contact: Contact;
 }
